@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a1512">
+<meta name="description" content="Centre, open and pull up wet clay on a spinning potter's wheel, then download the pot.">
+<title>Clay Wheel — OpenCartel</title>
+<link rel="stylesheet" href="./brand.css">
+</head>
+<body>
+<header class="masthead oc-masthead">
+  <div class="masthead-brand">
+    <a id="origin-link" class="origin-link oc-button" aria-label="Home" title="Home" data-cursor-label="go home" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z" /></svg>
+        </a>
+    <h1 class="oc-pressed">Clay Wheel</h1>
+  </div>
+  <nav class="masthead-actions" aria-label="Project information">
+    <button id="info-button" class="oc-button" aria-haspopup="dialog">Help</button>
+    <button id="guide-button" class="oc-button" aria-haspopup="dialog">Guide</button>
+    <a id="source-download" class="oc-button" download="clay-wheel-source.zip" aria-label="Download source"><span class="oc-source-long">Download source</span><span class="oc-source-short">Source</span></a>
+    <a class="oc-button github" href="https://github.com/zesterLK/opencartel/tree/main/projects/clay-wheel" aria-label="GitHub source" title="GitHub source"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.13c-3.09.67-3.74-1.31-3.74-1.31-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.24-5.07-5.49 0-1.21.43-2.2 1.14-2.98-.11-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.04-1.14 3.04-1.14.61 1.53.23 2.66.12 2.94.71.78 1.14 1.77 1.14 2.98 0 4.26-2.6 5.2-5.08 5.48.4.35.75 1.02.75 2.06v3.06c0 .3.2.65.76.54A11.1 11.1 0 0 0 12 .9Z"/></svg></a>
+  </nav>
+</header>
+<main>
+  <div class="stage" id="stage" data-cursor-label="">
+    <canvas id="wheel" tabindex="0" aria-label="Potter's wheel. Press and drag on the clay to shape it. Keyboard: arrow keys move your hand, hold Space to press, 1 to 4 choose a tool."></canvas>
+    <div id="fallback" hidden>WebGL is unavailable in this browser.</div>
+  </div>
+</main>
+<footer class="dock">
+  <div class="status" aria-live="polite">
+    <p id="step" class="step">Press the clay to centre it</p>
+    <div class="meter" aria-hidden="true"><span id="meter-fill"></span></div>
+    <p id="hint" class="hint"></p>
+  </div>
+  <div class="controls">
+    <div class="group group-throw">
+      <div class="tools" role="radiogroup" aria-label="Tool">
+        <button class="oc-button tool" role="radio" data-tool="centre" aria-checked="true"><kbd>1</kbd>Centre</button>
+        <button class="oc-button tool" role="radio" data-tool="open" aria-checked="false"><kbd>2</kbd>Open</button>
+        <button class="oc-button tool" role="radio" data-tool="pull" aria-checked="false"><kbd>3</kbd>Pull</button>
+        <button class="oc-button tool" role="radio" data-tool="shape" aria-checked="false"><kbd>4</kbd>Shape</button>
+      </div>
+      <label class="speed oc-button"><span class="speed-label">Wheel</span><input id="speed" type="range" min="0" max="240" step="10" value="150" aria-label="Wheel speed"><output id="speed-value">150 rpm</output></label>
+    </div>
+    <div class="group group-pot">
+      <label class="select oc-button"><span class="sr-only">Clay</span><select id="clay" aria-label="Clay body"><option value="stoneware">Stoneware</option><option value="terracotta">Terracotta</option><option value="porcelain">Porcelain</option></select></label>
+      <button id="water" class="oc-button" title="W">Water</button>
+      <button id="look" class="oc-button" aria-pressed="false" title="G">Graphic</button>
+      <button id="undo" class="oc-button" title="Z">Undo</button>
+      <button id="new" class="oc-button">New clay</button>
+      <div class="export-wrap">
+        <button id="export" class="oc-button" aria-haspopup="menu" aria-expanded="false">Download</button>
+        <div id="export-menu" class="export-menu" role="menu" hidden>
+          <button class="oc-button" role="menuitem" data-format="glb">GLB (3D model)</button>
+          <button class="oc-button" role="menuitem" data-format="stl">STL (3D print)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+<dialog id="info-dialog" aria-labelledby="info-title">
+  <div class="dialog-heading"><h2 id="info-title">Throw a pot.</h2><button id="close-info" class="oc-button">Close</button></div>
+  <ol>
+    <li><strong>Centre</strong>: press against the side of the wobbling lump until it runs true. Press on top to flatten it, squeeze the side to cone it up.</li>
+    <li><strong>Open</strong>: press down in the middle to make the inside and the floor.</li>
+    <li><strong>Pull</strong>: press on the wall and drag upward. The wall thins as the pot grows. Pull too thin and it collapses.</li>
+    <li><strong>Shape</strong>: press in or drag out at any height to form a neck or a belly.</li>
+  </ol>
+  <p><strong>Controls</strong>: drag on the clay with one finger or the left mouse button; right-drag or use two fingers to look around; scroll or pinch to zoom.</p>
+  <p>The wheel has to be turning for the clay to move. Water keeps it slick; it dries as you work. Right-drag, or use two fingers, to look around. Keyboard: arrow keys move your hand, hold Space to press, 1–4 choose a tool, Z undoes, G switches between the realistic and graphic looks.</p>
+  <p>Download saves your pot as a GLB model or an STL file for 3D printing, at real size (GLB in metres, STL in millimetres). It is a playful simulation of throwing, not a ceramics trainer.</p>
+  <details id="third-party-notices"><summary>Third-party notices</summary><div id="notices-panel"></div></details>
+</dialog>
+<dialog id="guide-dialog" aria-labelledby="guide-title">
+  <div class="dialog-heading"><h2 id="guide-title">Use this project</h2><button id="close-guide" class="oc-button">Close</button></div>
+  <div id="guide-panel"></div>
+</dialog>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
