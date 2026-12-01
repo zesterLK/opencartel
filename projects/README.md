@@ -2,6 +2,7 @@
 
 ## Available projects
 
+- [Clay Wheel](clay-wheel/) — Centre, open, pull and shape wet clay on a spinning potter's wheel, then download the pot as GLB or STL. Realistic and simple graphic looks, keyboard and touch controls, and a standalone source package. [Public demo](https://opencartel.tech/clay-wheel/).
 - [Wind Meadow](wind-meadow/) — A procedural field of curved grass with travelling gusts, lighting and detail controls. Source and standalone downloads included; [public demo](https://opencartel.tech/wind-meadow/).
 - [Slow Drawing Machine](slow-drawing-machine/) — An articulated mechanism draws across the whole screen with adjustable rhythm, colour and SVG export. Source and standalone downloads included; [public demo](https://opencartel.tech/slow-drawing-machine/).
 
