@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06080b">
+<meta name="description" content="A curtain of rain that condenses into your shape: up to 160,000 GPU particles, a reveal wave and a point-cloud scan, ready to reuse.">
+<title>Condensate — OpenCartel</title>
+<link rel="stylesheet" href="./brand.css">
+</head>
+<body class="loading">
+<header class="masthead oc-masthead">
+  <div class="masthead-brand">
+    <a id="origin-link" class="origin-link oc-button" aria-label="Home" title="Home" data-cursor-label="go home" hidden>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z" /></svg>
+    </a>
+    <h1 class="oc-pressed">Condensate</h1>
+  </div>
+  <nav class="masthead-actions" aria-label="Project information">
+    <button id="info-button" class="oc-button" aria-haspopup="dialog">Help</button>
+    <button id="guide-button" class="oc-button" aria-haspopup="dialog">Guide</button>
+    <a id="source-download" class="oc-button" download="condensate-source.zip" aria-label="Download source"><span class="oc-source-long">Download source</span><span class="oc-source-short">Source</span></a>
+    <a class="oc-button github" href="https://github.com/zesterLK/opencartel/tree/main/projects/condensate" aria-label="GitHub source" title="GitHub source"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.13c-3.09.67-3.74-1.31-3.74-1.31-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.24-5.07-5.49 0-1.21.43-2.2 1.14-2.98-.11-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.04-1.14 3.04-1.14.61 1.53.23 2.66.12 2.94.71.78 1.14 1.77 1.14 2.98 0 4.26-2.6 5.2-5.08 5.48.4.35.75 1.02.75 2.06v3.06c0 .3.2.65.76.54A11.1 11.1 0 0 0 12 .9Z"/></svg></a>
+  </nav>
+</header>
+<main>
+  <div class="stage" id="stage" data-cursor-label="">
+    <canvas id="scene" tabindex="0" aria-label="A concrete hall where falling rain gathers into a shape. Move the pointer to push the rain. Arrow keys change the shape, S scans the room."></canvas>
+  </div>
+  <section id="gate" class="gate" aria-live="polite">
+    <p class="gate-count"><span id="percent">0</span><i>%</i></p>
+    <p id="gate-status" class="gate-status">Starting</p>
+    <button id="hold" class="hold" hidden><span class="hold-ring" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle id="hold-arc" cx="22" cy="22" r="19"/></svg></span><span class="hold-label">Hold to enter</span></button>
+    <p id="fallback" class="fallback" hidden></p>
+  </section>
+</main>
+<footer class="dock" hidden>
+  <div class="caption" aria-live="polite">
+    <p class="count"><span id="form-index">01</span><i id="form-total">/ 04</i></p>
+    <p id="form-name" class="name">Knot</p>
+  </div>
+  <div class="controls">
+    <div class="group">
+      <button id="prev" class="oc-button" aria-label="Previous shape" title="Left arrow">Prev</button>
+      <button id="next" class="oc-button" aria-label="Next shape" title="Right arrow">Next</button>
+      <button id="scan" class="oc-button" aria-pressed="false" title="S">Scan</button>
+    </div>
+    <div class="group own-wrap">
+      <button id="own" class="oc-button" aria-haspopup="dialog" aria-expanded="false">Your shape</button>
+      <form id="own-panel" class="own-panel" hidden>
+        <label class="field"><span>Word</span><input id="own-text" type="text" maxlength="12" placeholder="Type a word" autocomplete="off" spellcheck="false"></label>
+        <button class="oc-button" type="submit">Make it rain</button>
+        <label class="oc-button file"><input id="own-file" type="file" accept=".svg,.png,.jpg,.jpeg,.webp,.glb,image/svg+xml,image/png,image/jpeg,image/webp,model/gltf-binary">Upload SVG, image or GLB</label>
+        <p id="own-note" class="note">Files stay in this tab.</p>
+      </form>
+    </div>
+  </div>
+</footer>
+<dialog id="info-dialog" aria-labelledby="info-title">
+  <div class="dialog-heading"><h2 id="info-title">Rain that takes a shape.</h2><button id="close-info" class="oc-button">Close</button></div>
+  <p>Up to 160,000 particles (fewer on phones) fall as rain through a concrete hall. Some of them leave the rain and gather into a shape, then pour into the next one.</p>
+  <ul>
+    <li><strong>Enter</strong>: press and hold the button (or hold Space). The room draws itself as wire while you hold, then fills in.</li>
+    <li><strong>Push</strong>: move the pointer or drag a finger through the rain. A fast stroke tears grains off the shape; they fall back.</li>
+    <li><strong>Wipe</strong>: the pointer also leaves a short trail that shows the room's wire frame underneath.</li>
+    <li><strong>Change</strong>: Prev and Next, the arrow keys, or a sideways swipe. A wire pulse crosses the room with each change.</li>
+    <li><strong>Scan</strong>: the Scan button or S turns the solid room into a point cloud, from the centre outward. Press again to bring it back.</li>
+    <li><strong>Your shape</strong>: type a word, or upload an SVG, a picture or a GLB model. It is sampled in your browser and nothing is uploaded.</li>
+  </ul>
+  <p>It runs on WebGPU and falls back to WebGL 2. The detail level is picked for your device and steps down by itself if frames get slow; add <code>?q=low</code>, <code>?q=medium</code> or <code>?q=high</code> to the address to choose.</p>
+  <p>The room, shapes and code are original to this project. The Guide explains how to put the curtain, the reveal wave and the scan into your own page.</p>
+  <details id="third-party-notices"><summary>Third-party notices</summary><div id="notices-panel"></div></details>
+</dialog>
+<dialog id="guide-dialog" aria-labelledby="guide-title">
+  <div class="dialog-heading"><h2 id="guide-title">Use this project</h2><button id="close-guide" class="oc-button">Close</button></div>
+  <div id="guide-panel"></div>
+</dialog>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
