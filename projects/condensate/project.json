@@ -1,0 +1,1 @@
+{"schemaVersion":1,"slug":"condensate","title":"Condensate","description":"A curtain of rain that condenses into your shape, with a reveal wave and a point-cloud scan.","status":"in-progress","tags":["3d","particles","webgpu"],"technologies":["JavaScript","three.js","WebGPU","TSL","Vite"],"codeLicense":"MIT","demo":null}
