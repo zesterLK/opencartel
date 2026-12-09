@@ -69,7 +69,7 @@ dialog code{color:var(--accent)}
 summary{cursor:pointer}
 @media(max-width:720px){.dock .controls .group>.oc-button{min-height:44px;padding-inline:4px}.controls,.group{gap:16px}.own-wrap{padding-left:16px}.masthead .github.oc-button{display:none}.masthead h1{font-size:11px}.dock{padding:0 12px max(12px,env(safe-area-inset-bottom));flex-direction:column;align-items:stretch;gap:10px}.controls{justify-content:space-between}.name{font-size:26px}.own-panel{right:0}}
 @media(prefers-reduced-motion:reduce){.hold-ring,.hold.holding .hold-ring{transition:none;transform:none}.dock,.name.swap{animation:none}.gate{transition:none}}
-/* Development capture mode (catalog preview recording). */
+/* ?capture hides the interface for clean screen recordings. */
 body.capture .masthead,body.capture .dock,body.capture .gate,body.capture .oc-cursor{display:none!important}
 
 /* this page keeps the shared masthead's links but draws them as plain words, like the dock */

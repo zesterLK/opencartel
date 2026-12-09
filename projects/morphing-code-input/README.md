@@ -12,4 +12,4 @@ Import `mountCodeInput` from `src/code-input.js` and `src/code-input.css`. See I
 
 ## Credits
 
-Interaction reference: sucodee's code input study, discovered on Designeer. Original implementation; no source assets copied from that study. MIT code, bundled font under OFL. See ATTRIBUTION.md.
+Interaction reference: sucodee's code input study. Original implementation; no source assets copied from that study. MIT code, bundled font under OFL. See ATTRIBUTION.md.

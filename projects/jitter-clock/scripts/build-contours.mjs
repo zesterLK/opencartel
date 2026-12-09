@@ -4,7 +4,7 @@ const font=opentype.loadSync('public/fonts/ArchivoBlack-Regular.ttf');
 const result={};
 for(const digit of '0123456789'){
  let path=font.getPath(digit,0,0,1000);
- // The reference's numeral one has a curved flag and no slab foot.
+ // The numeral one has a curved flag and no slab foot.
  if(digit==='1'){
   path=new opentype.Path();path.moveTo(230,-500);path.lineTo(230,500);path.lineTo(30,500);path.lineTo(30,-135);path.lineTo(-230,-135);path.lineTo(-230,-290);path.curveTo(-65,-290,35,-390,55,-485);path.quadTo(58,-500,80,-500);path.close();
  }

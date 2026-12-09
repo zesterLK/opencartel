@@ -2,7 +2,7 @@
 
 ## Visual inspiration
 
-The outlined digit-to-coils rhythm is inspired by [@kitasenjudesign](https://x.com/kitasenjudesign/status/2114683411260694530), discovered through [MagpUI](https://magpui.com/en/i/hand-drawn-jittery-line-clock-bc2a82). This is an independently authored Canvas reconstruction. No original video, image or source code is included. The renderer uses a custom procedural strand deformation; it does not claim to reproduce the original algorithm.
+The outlined digit-to-coils rhythm is inspired by [@kitasenjudesign](https://x.com/kitasenjudesign/status/2114683411260694530). This is an independently authored Canvas reconstruction. No original video, image or source code is included. The renderer uses a custom procedural strand deformation; it does not claim to reproduce the original algorithm.
 
 ## Archivo Black
 

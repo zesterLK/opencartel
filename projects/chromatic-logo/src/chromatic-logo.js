@@ -53,7 +53,7 @@ void main(){
  vec3 mask=vec3(mark(rayToMark(base,normal,depth,1.44),width),mark(rayToMark(base,normal,depth,1.47),width),mark(rayToMark(base,normal,depth,1.50),width));
  vec3 color=mix(bg,ink,mask*inside*born);
  // A reflected studio field is evaluated along the curved surface normal.
- // Opposite dark cards create the broad opposed menisci of the reference.
+ // Opposite dark cards create broad opposed menisci.
  float twist=.58*(1.-normal.z)*cos(angle*2.+.3);
 
  float darkCard=smoothstep(-.04,.07,sin(2.*angle+.10+twist));

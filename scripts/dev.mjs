@@ -17,8 +17,7 @@ async function stop(code = 0) {
   for (const child of children) {
     if (!child.pid) continue;
     try {
-      // Each process group was created by this script. No unrelated server is
-      // stopped, even if the desired port was already in use.
+      // Stop only the process groups this script started.
       if (process.platform === 'win32') {
         spawn('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
       } else {
@@ -34,7 +33,7 @@ async function stop(code = 0) {
 function assertPortAvailable(port) {
   return new Promise((resolve, reject) => {
     const probe = net.createServer();
-    probe.once('error', () => reject(new Error(`Port ${port} is already in use. Stop that server or choose another session; no process was stopped.`)));
+    probe.once('error', () => reject(new Error(`Port ${port} is already in use. Stop that server or set OPENCARTEL_PORT.`)));
     probe.listen(port, '127.0.0.1', () => probe.close(resolve));
   });
 }

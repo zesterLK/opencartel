@@ -2,7 +2,7 @@
 
 ## Original implementation
 
-The Velvet application, direction field, material/shader implementation and project interface integration are original OpenCartel code, distributed under the included MIT license. The fabric is generated procedurally in the renderer. No reference imagery, external fabric textures, models or generated concept images are bundled in the runtime.
+The Velvet application, direction field, material/shader implementation and project interface integration are original OpenCartel code, distributed under the included MIT license. The fabric is generated procedurally in the renderer. No external images, textures or models are bundled in the runtime.
 
 The interface helper files in `src/` are deliberate project-owned copies of the OpenCartel catalog's MIT-licensed controls, cursor, motion and Markdown source panel. They keep the downloaded project independent.
 

@@ -35,8 +35,6 @@ async function start() {
     next.addEventListener('keydown', e => { if(e.code==='Space'){e.preventDefault();paused=!paused;syncPause();} }, {signal});
     next.addEventListener('webglcontextlost',event=>{event.preventDefault();surface?.setPaused(true);$('#error-message').textContent='The graphics connection was lost. Try again rebuilds the meadow.';$('#fallback').hidden=false;},{signal});
     announce('The meadow is ready.');
-    // Read-only diagnostics for reproducible browser performance checks.
-    window.meadowDiagnostics=()=>surface?.stats();
   } catch(error) { console.error(error);$('#error-message').textContent='The meadow could not start. Try again, or enable hardware acceleration in your browser.';$('#fallback').hidden=false; }
   finally { starting=false;$('#loading').hidden=true; }
 }
@@ -65,7 +63,5 @@ $('#source-download').href=composed?'/downloads/wind-meadow.zip':`${import.meta.
 if(composed){$('#origin-link').href='/';$('#origin-link').hidden=false;}
 const disposeCursor=mountCursor(),disposeMotion=mountPageMotion();
 syncPause();void start();
-function dispose(){disposed=true;abort.abort();surface?.destroy();guide.dispose();notices.dispose();disposeCursor();disposeMotion();delete window.meadowDiagnostics;}
+function dispose(){disposed=true;abort.abort();surface?.destroy();guide.dispose();notices.dispose();disposeCursor();disposeMotion();}
 import.meta.hot?.dispose(dispose);
-
-if(import.meta.env.DEV&&new URLSearchParams(location.search).has('capture')){import('./record-preview.js').then(m=>{const cleanup=m.mountPreviewRecorder({canvases:()=>[document.querySelector('#meadow')],background:'#30441f',filename:'wind-meadow-clean.webm'});import.meta.hot?.dispose(cleanup);});}

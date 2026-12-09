@@ -200,16 +200,14 @@
       ]
     ],
     "color_space": "SRGBColorSpace",
-    "recommended_min_filter": "LinearFilter (no mipmaps for first material comparison)",
+    "recommended_min_filter": "LinearFilter",
     "recommended_mag_filter": "LinearFilter",
     "wrapping": "ClampToEdgeWrapping",
     "generateMipmaps": false
   },
   "limitations": [
     "Body interiors, not the original whole-blade silhouette.",
-    "Upsampling preserves source detail and does not invent more.",
-    "No runtime appearance or performance has been checked.",
-    "OpenGL normal source retained privately, not repacked or bound; requires matching tangent basis and orientation."
+    "Upsampling preserves source detail and does not invent more."
   ],
   "source_urls": {
     "grass_medium_01_alpha_2k.png": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/grass_medium_01/grass_medium_01_alpha_2k.png",

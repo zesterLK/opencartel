@@ -16,7 +16,7 @@ npm run preview
 
 At 1×, each count lasts two seconds. The thin continuous paths coil along the actual glyph boundary, outward into whitespace and counters; no clipping mask cuts the strands.
 
-Use Pause/Play, Reset and the speed button (0.5×, 1×, 2×). Space pauses and R resets when focus is outside controls. Time follows the system clock and disables count-speed control. Reduced motion preserves clean contours. Hidden tabs stop rendering. There are no network calls after local assets load.
+Use Pause/Play, Reset and the speed button (0.5×, 1×, 2×). Space pauses and R resets when focus is outside controls. Time follows the system clock and disables count-speed control. Reduced motion preserves clean contours. Hidden tabs stop rendering. The project itself makes no network calls after local assets load.
 
 ## Reuse
 

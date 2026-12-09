@@ -22,5 +22,3 @@ Pattern starts a fresh drawing. Tune changes frequencies, damping, speed, ink an
 The motion follows harmonograph-inspired equations. Two inverse-kinematic chains follow the same pen; it is not a physically simulated pendulum. Drawings stop at 24,000 sampled points to bound memory and export size. Reduced motion begins paused and hidden tabs sleep. Resizing uniformly fits the existing drawing; Clear starts a new canvas at the current dimensions.
 
 See INTEGRATE.md for source ownership, reuse and lifecycle. Original code is MIT; Chakra Petch is OFL 1.1.
-
-For clean local preview recordings, run the development server and append `?capture` to the URL. The recorder captures only the canvas layers; it is excluded from the production build.

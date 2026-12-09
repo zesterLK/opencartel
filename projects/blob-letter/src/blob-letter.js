@@ -5,7 +5,7 @@ const SCROLL_DISTANCE = 900;
 export function wheelPixels(delta, mode = 0, pageHeight = 720) {
   return delta * (mode === 1 ? 16 : mode === 2 ? pageHeight : 1);
 }
-/** Pointer-reactive Z with the portfolio's scroll-driven ink-cover inversion. */
+/** Pointer-reactive Z with a scroll-driven ink-cover inversion. */
 export function mountBlobLetter(host, {dark = false, onInvert = () => {}} = {}) {
   const canvas = document.createElement('canvas');
   canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none';

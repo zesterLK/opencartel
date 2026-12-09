@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "slug": "chromatic-logo",
   "title": "Chromatic Logo",
-  "description": "A glass logo reveal inspired by Apple Music.",
+  "description": "A glass logo reveal with chromatic light.",
   "status": "ready",
   "technologies": [
     "JavaScript",

@@ -1,8 +1,6 @@
 # Blob Letter
 
-Reusable standalone interaction extracted from the creator’s portfolio.
-
-
+A pointer-reactive ink letter with a scroll-driven colour inversion, packaged as a reusable standalone component.
 
 Use Node 22.18 or newer. Run `npm ci`, then `npm run dev`. Run `npm run build` for portable static output.
 
@@ -25,7 +23,7 @@ The component exposes `setDark(boolean)`, `invert()`, `reset()` and `destroy()`.
 
 The demo host fills the viewport, with header and footer above its canvas. In an embedded use, the ink covers only the sized host: make it viewport-sized for the full-page version. Its shape is an analytic rounded Z, not an arbitrary font renderer. WebGL is required for distortion; a static Z remains on unsupported browsers. Reduced motion switches theme immediately without the spreading animation. The fixed fluid grid and transition loop sleep after settling.
 
-## Verification and customization
+## Testing and customization
 
-Check mounting, resizing, teardown, touch and keyboard before adapting. Preserve reduced-motion behavior. Customize host size and theme first. Keep the reference shape and motion unchanged until the baseline runs. No backend or network request is required by the component.
+Check mounting, resizing, teardown, touch and keyboard before adapting. Preserve reduced-motion behavior. Customize host size and theme first. Run the unmodified demo first, then change shape and motion. No backend or network request is required by the component.
 

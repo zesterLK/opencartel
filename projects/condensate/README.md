@@ -32,7 +32,7 @@ npm run dev
 - **Prev / Next**, the arrow keys or a sideways swipe change the shape.
 - **Scan** (S) switches between the solid room and its point cloud.
 - **Your shape** takes a word or an SVG, PNG, JPG, WebP or GLB file. Files are read in the browser and never uploaded.
-- Add `?q=low`, `?q=medium` or `?q=high` to pick the detail level, and `?webgl` to force the WebGL 2 path.
+- Add `?q=low`, `?q=medium` or `?q=high` to pick the detail level, `?webgl` to force the WebGL 2 path, and `?capture` to hide the interface (add `?enter` to skip the hold gate). The demo page exposes the lab as `window.condensate` for console experiments.
 
 ## In your own page
 

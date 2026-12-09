@@ -82,7 +82,7 @@ Compare the unchanged original and your integration at the same viewport and lig
 7. Reduced-motion settings remove interface transitions. No autonomous camera or fabric animation starts.
 8. WebGL failure is understandable and the guide/source remain usable. Exercise retry and graphics-context recovery as implemented.
 9. Test direct route loading, reloads, all asset paths and real 404s under the intended base path. Test standalone source after extraction.
-10. Run `npm test` and `npm run build`. Report runtime environments and any material or behavioral differences.
+10. Run `npm test` and `npm run build`, and note any material or behavioral differences.
 
 The experiment is stylized directional shading, not a physical cloth solver. State lives in memory and resets on reload. No persistence, export-image or backend API is provided.
 

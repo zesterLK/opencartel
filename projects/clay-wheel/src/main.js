@@ -235,11 +235,4 @@ const composed = import.meta.env.VITE_OPENCARTEL_COMPOSED === '1';
 $('#source-download').href = composed ? '/downloads/clay-wheel.zip' : `${import.meta.env.BASE_URL}clay-wheel-source.zip`;
 if (composed) { $('#origin-link').href = '/'; $('#origin-link').hidden = false; }
 const cursor = mountCursor(), motion = mountPageMotion();
-// Expose state for local verification scripts (read-only use).
-window.__clayWheel = { clay, view, setTool, hand };
-// Development-only capture mode for recording the catalog preview: hides the interface and lets a script drive frames.
-if (import.meta.env.DEV && new URLSearchParams(location.search).has('capture')) {
-  document.body.classList.add('capture');
-  Object.assign(window.__clayWheel, { pause() { running = false; }, toggleLook });
-}
 if (import.meta.hot) import.meta.hot.dispose(() => { running = false; view?.destroy(); guide.dispose(); notices.dispose(); cursor(); motion(); });

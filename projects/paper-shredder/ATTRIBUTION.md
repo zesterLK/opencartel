@@ -2,8 +2,8 @@
 
 ## Original work
 
-- Application source, example paper artwork generated in `src/paper-renderer.ts`, fictional notes and generated monitor screen in `src/office-interactions.ts`, and original Blender-authored room in `public/office.glb`: OpenCartel, MIT license in `LICENSE`. No third-party furniture models, photographic textures, source screenshots or concept images are bundled.
-- `public/poster.webp`: original still captured from this browser implementation on 20 October 2026 and encoded as WebP. It depicts the actual ready state and supplies the loading/error backdrop.
+- Application source, example paper artwork generated in `src/paper-renderer.ts`, fictional notes and generated monitor screen in `src/office-interactions.ts`, and original Blender-authored room in `public/office.glb`: OpenCartel, MIT license in `LICENSE`. No third-party furniture models or photographic textures are bundled.
+- `public/poster.webp`: original still captured from this implementation and encoded as WebP; used as the loading/error backdrop.
 - The room model is a purpose-built illustrated office. Its source authoring and runtime animation are distinct: static geometry comes from Blender; the browser generates the moving sheet and ribbons.
 - Collection controls copied into this project from OpenCartel's own site source are original MIT code and intentionally remain self-contained.
 - User-selected documents and images are temporary local inputs, not bundled project assets or redistributed source material. The app renders visual copies without claiming ownership of, modifying, deleting or publishing those originals.

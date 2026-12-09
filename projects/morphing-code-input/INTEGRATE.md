@@ -33,6 +33,6 @@ The ivory pill expands to digit cells and contracts to a checkmark on success. `
 
 Integrate the component into [destination] at [scope]. First run this project unchanged. Preserve native input, accessible label/status, error recovery, Escape, reduced motion and cleanup. Replace simulated completion with the host's validation function. Keep authentication and secrets outside the visual component. Verify desktop/mobile paste, selection, pending reset and unmount before changing the presentation.
 
-## Verification limits
+## Testing limits
 
-Automated normalization tests and build are local checks, not physical-device, screen-reader or authentication audits. Full visual review is tracked separately by the project maintainer.
+Automated tests cover code normalization and the build only; test on real devices and with screen readers before production use.

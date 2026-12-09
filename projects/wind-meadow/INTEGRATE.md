@@ -20,6 +20,8 @@ Call async `mountMeadow(canvas, {onProgress, onStatus})` once. Its return value 
 
 `setOptions` accepts wind (0–2), speed (0.25–2), light (golden/daylight/dusk), flowers (boolean), quality (auto/high/low). The camera is deliberately fixed. Retain anchored roots and recovery when changing the blade shaders. Preserve the matched opacity cutoff in both foliage and shadow passes; the source glTF does not include the separate opacity texture by itself. Test paused and moving frames; lowering density changes the look.
 
+Pointer drag uses `src/interaction.js` to accumulate stroke forces into a fixed 128 × 128 world-space grid. A time-stepped damped spring controls the visible displacement, independently of input-event frequency. Both foliage vertex programs and their shadow passes sample the same linearly filtered RGBA16F field; keep its world bounds and texel-centre mapping matched. Retain pointer capture, separate gesture boundaries, cancellation and release/recovery; hover alone must not create a trail.
+
 ## Fidelity and performance
 
 Keep the layered grass, dark roots and grazing light. Avoid a flat backdrop or replacing the grass with texture distortion. Rendering is resolution-bounded; adaptive quality and the Light control are deliberate. Measure your target hardware with sustained gusts and portrait layout. Viewport emulation is not a physical-phone GPU test.
@@ -35,5 +37,3 @@ The ZIP is self-contained. After extracting, run `npm ci`, `node scripts/source-
 ## Agent brief
 
 Integrate Wind Meadow into [destination] with [scope]. Run the original first. Preserve rooted curved grass, continuous gust recovery, performance caps, pause/reduced-motion and accessible controls. Adapt the mounting lifecycle to the destination; do not import unrelated projects or silently add external assets. Compare desktop, portrait, pause, failure and sustained interaction against the original before delivery.
-
-Pointer drag uses `src/interaction.js` to accumulate stroke forces into a fixed 128 × 128 world-space grid. A time-stepped damped spring controls the visible displacement, independently of input-event frequency. Both foliage vertex programs and their shadow passes sample the same linearly filtered RGBA16F field; keep its world bounds and texel-centre mapping matched. Retain pointer capture, separate gesture boundaries, cancellation and release/recovery; hover alone must not create a trail.

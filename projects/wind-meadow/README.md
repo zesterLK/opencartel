@@ -26,6 +26,6 @@ The wind and illumination are visual approximations, not a scientific vegetation
 
 Original code is MIT. The blade texture and tuft assets are CC0 material from Poly Haven’s Grass Medium 01. Font, texture and dependency attribution is in ATTRIBUTION.md.
 
-Press and drag feed a persistent 128 × 128 world-space bend field. A damped spring eases grass away from the stroke and gradually recovers after release, without restarting the bend on each input event. Procedural blades, textured tufts and their shadows sample the same field. Hover does not create gusts. For clean local preview recordings, append `?capture` on the development server; the recorder is excluded from production.
+Press and drag feed a persistent 128 × 128 world-space bend field. A damped spring eases grass away from the stroke and gradually recovers after release, without restarting the bend on each input event. Procedural blades, textured tufts and their shadows sample the same field. Hover does not create gusts.
 
-Validation: interaction tests, composed and extracted-source builds, and local Chromium visual/functional checks pass. Sustained browser frame pacing was not measured for this release; mobile viewport checks do not establish physical-phone performance.
+`node --test tests/*.test.js` covers the interaction field. Tested in desktop Chromium; sustained frame rate, physical phones and non-Chromium browsers have not been verified.

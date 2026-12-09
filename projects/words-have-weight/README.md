@@ -57,8 +57,6 @@ Each ZIP contains a deterministic `SOURCE-MANIFEST.json` with the SHA-256 and by
 
 ## Checks and limits
 
-Verified locally on 18 October 2026: TypeScript checking, production build and nine geometry tests passed. Those tests cover spring settling/coupling, heavy-curve anchors, contact interpolation, ink-width separation, Unicode validation, bounded frame catch-up and comparable simulation at 60/120/144 Hz.
-
-Twelve Chrome runtime scenario groups also passed: all six behaviours, custom text/reset, invalid input, Hindi/emoji fallback, real mouse drags, keyboard controls, native dialog focus, reduced-motion changes, responsive sizes from 320 × 568 to 1440 × 900, emulated touch/cancellation, and deliberately failed font requests. Heavy, held balance and held melt were visually reviewed. These local checks do not establish Safari/Firefox compatibility, physical-device touch support or public deployment. The catalog metadata's `ready` status means locally complete; the public demo URL remains unset.
+`npm test` covers spring settling, contact curves, ink-width separation, Unicode validation and frame-rate independence. Safari, Firefox and physical touch devices have not been verified.
 
 Original code is MIT licensed. The bundled Archivo Black and Chakra Petch fonts are separately licensed under the SIL Open Font License. See [ATTRIBUTION.md](ATTRIBUTION.md) and [LICENSE](LICENSE).

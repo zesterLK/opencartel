@@ -36,7 +36,7 @@ A static first stroke demonstrates the material on arrival. Smooth removes it co
 
 Start with [INTEGRATE.md](INTEGRATE.md). It maps the renderer, direction field, application shell, controls and cleanup, with a brief you can hand to an agent. [ATTRIBUTION.md](ATTRIBUTION.md) records dependencies and bundled font rights. Original code is MIT licensed; keep [LICENSE](LICENSE) with redistributed copies.
 
-The app's **Guide** displays the canonical integration document. **Download source** includes the implementation, shaders, dependencies, font notices, tests and this guide. The fabric is authored in code, so there is no separate Blender scene or baked texture file.
+The app's **Guide** displays the canonical integration document. **Download source** includes the implementation, shaders, dependencies, font notices, tests and this guide. The fabric is authored in code; there is no baked texture file.
 
 ## Source archive
 
@@ -53,9 +53,9 @@ npm run build
 
 Generated ZIPs, dependencies, build output and the served duplicate of `INTEGRATE.md` are excluded from the source snapshot.
 
-## Verification
+## Browser support
 
-Checked locally on 22 October 2026 in desktop Chromium and Brave, including 320px and 390px layouts, emulated touch, keyboard brushing, light changes, smoothing, reduced motion, graphics-context loss/restoration, startup-failure retry, guide and source routes. The standalone archive was installed, tested and built outside the repository using Node.js 24.19.0. Physical-phone performance, Safari, Firefox and screen-reader behavior have not been verified.
+Tested in desktop Chromium, including narrow layouts, touch emulation and keyboard input. Safari, Firefox, physical-phone performance and screen readers have not been verified.
 
 ## Limits
 

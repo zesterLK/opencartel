@@ -28,7 +28,7 @@ npm run setup
 npm run dev
 ```
 
-Open `http://127.0.0.1:5180/`. The catalog serves the experiment at `/words-have-weight/` and its source download at `/downloads/words-have-weight.zip`. The experiment's development server uses port 5181; additional projects use subsequent ports. Startup fails if a required port is occupied and does not stop another server. Set `OPENCARTEL_PORT` to choose another catalog port; project servers use the following ports (for example, `OPENCARTEL_PORT=5200 npm run dev`).
+Open `http://127.0.0.1:5180/`. The catalog serves the experiment at `/words-have-weight/` and its source download at `/downloads/words-have-weight.zip`. The experiment's development server uses port 5181; additional projects use subsequent ports. Startup fails if a required port is occupied. Set `OPENCARTEL_PORT` to choose another catalog port; project servers use the following ports (for example, `OPENCARTEL_PORT=5200 npm run dev`).
 
 `npm run setup` installs every runnable project's dependencies using that project's own lockfile. There are no npm workspaces or shared application dependencies. To run only one experiment, open its folder and follow its README; the repository root is not required.
 
@@ -39,13 +39,15 @@ npm run build
 npm run preview
 ```
 
-Preview opens a local server at `http://127.0.0.1:4173/`. The output in `dist/` contains the catalog, each experiment under its own route, and source ZIPs in `dist/downloads/`. Preview is a local verification server, not a production hosting service. Unknown paths return 404 rather than rendering the catalog.
+Preview opens a local server at `http://127.0.0.1:4173/`. The output in `dist/` contains the catalog, each experiment under its own route, and source ZIPs in `dist/downloads/`. Preview serves the build locally; it is not production hosting. Unknown paths return 404 rather than rendering the catalog.
 
 The custom `site/404.html` compass follows a bouncing Home icon. Its controls pause motion and cycle through 1×–4× speed. Hover or focus holds the Home link still; reduced motion parks it below the message. The original SVG/CSS artwork and motion code live in `site/404.html` and `site/src/not-found.*`. Run its motion boundary checks with `node --test site/src/compass-motion.test.js`.
 
 ## Hosting
 
 The repository includes `vercel.json` for a static Vercel deployment. Import the repository root, use Node.js 22, and deploy `main` as production. The configuration installs the root and each independent project's locked dependencies, builds the complete collection, and serves `dist/`. No environment variables are required. Keep directory-style project routes and real 404 responses; do not add a catch-all SPA rewrite.
+
+Builds that run on Vercel add the [Vercel Web Analytics](https://vercel.com/docs/analytics) script to the composed pages: the catalog, license and 404 pages and every project page. It counts page views once Web Analytics is enabled for that Vercel project; until then the script request simply fails. `scripts/analytics.mjs` adds it at build time, so project source and the source ZIPs never contain it. It loads from the deployment's own domain, so a fork never reports to this site, only to its own Vercel project. Set `OPENCARTEL_ANALYTICS=0` to leave it out, or `OPENCARTEL_ANALYTICS=1` to include it in a local build.
 
 ## Repository layout
 

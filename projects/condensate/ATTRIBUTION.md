@@ -1,6 +1,6 @@
 # Attribution
 
-The simulation, shaders, room, shapes, interface and demo are original project code under the MIT licence. Every surface, shape and texture is generated in code at run time; no model, texture, point-cloud, HDRI or AI-generated files are bundled.
+The simulation, shaders, room, shapes, interface and demo are original project code under the MIT licence. Every surface, shape and texture is generated in code at run time; no model, texture, point-cloud or HDRI files are bundled.
 
 ## Reference
 
@@ -16,4 +16,4 @@ The set of effects (a hold-to-enter gate, a reveal wave, a rain curtain that con
 
 Runtime: [three.js](https://github.com/mrdoob/three.js) r186 (MIT), including its WebGPU renderer, TSL, and the example modules BloomNode, MeshSurfaceSampler, BufferGeometryUtils, SVGLoader and GLTFLoader. Its licence is reproduced in `public/licenses/THIRD-PARTY-NOTICES.txt`.
 
-OpenCartel collection controls, cursor, dialog motion, source panel and archive script are MIT-licensed project code. Bundled fonts and their OFL notices are in `public/fonts` and `public/licenses`. Vite and fflate are development dependencies with their own package licences.
+OpenCartel collection controls, cursor, dialog motion, source panel and archive script are MIT-licensed project code. The bundled Anybody font and its OFL notice are in `public/fonts` and `public/licenses`. Vite and fflate are development dependencies with their own package licences.

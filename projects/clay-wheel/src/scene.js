@@ -162,7 +162,7 @@ export function createScene(canvas, { onContextLost } = {}) {
   const ambient = new THREE.AmbientLight('#ffffff', 0);
   scene.add(key, fill, rim, ambient);
 
-  // Wheel head and splash pan (procedural placeholders until the Blender GLB is present).
+  // Wheel head and splash pan : procedural stand-ins shown until the GLB model loads.
   const wheel = new THREE.Group();
   const spinner = new THREE.Group(); // spins: wheel head + clay
   wheel.add(spinner);

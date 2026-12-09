@@ -2,7 +2,7 @@
 
 ## Original implementation
 
-The Wind Meadow application, procedural fine-grass geometry, wind/shader implementation and project interface integration are original OpenCartel code under MIT. The selected modeled tufts and photographic maps are CC0 third-party assets listed below. Reference screenshots and generated concept images are not bundled in the runtime.
+The Wind Meadow application, procedural fine-grass geometry, wind/shader implementation and project interface integration are original OpenCartel code under MIT. The selected modeled tufts and photographic maps are CC0 third-party assets listed below.
 
 The interface helper files in `src/` are deliberate project-owned copies of the OpenCartel catalog's MIT-licensed controls, cursor, motion and Markdown source panel. They keep the downloaded project independent.
 

@@ -1,6 +1,6 @@
 # Attribution
 
-Visual reference: Ayodele (@pixelbyayo), Gift card scratch interaction, curated by Designeer: https://designeer.xyz/finds/pixelbyayo-2114636755483918658 . Independently implemented mechanism and original OpenCartel card artwork; no reference video, screenshots, original branding or source code redistributed. Reference terms have not been claimed as an asset license.
+Visual reference: Ayodele (@pixelbyayo), gift card scratch interaction. Independently implemented mechanism and original OpenCartel card artwork; no media, branding or source code from the reference is included.
 
 Code: OpenCartel, MIT (see LICENSE). Standard collection control/cursor/guide code copied from OpenCartel's Velvet project under the same license.
 

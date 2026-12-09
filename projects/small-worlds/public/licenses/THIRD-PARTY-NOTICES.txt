@@ -12,4 +12,4 @@ Chakra Petch by Cadson Demak, Google Fonts, SIL Open Font License 1.1. Source: h
 
 ## Dependencies
 
-Vite (MIT), fflate (MIT). Resolved versions and dependencies are recorded in package-lock.json. No runtime CDN, analytics or remote font requests.
+Vite (MIT), fflate (MIT). Resolved versions and dependencies are recorded in package-lock.json. The project itself makes no runtime CDN, analytics or remote font requests.

@@ -105,7 +105,7 @@ Audio, free-orbit controls, persistence and export of simulated paper are not pr
 
 ## Verification after integration
 
-The local implementation was checked on 20 October 2026 with 17 automated tests, typechecking, production bundling, desktop and narrow browser views, actual local-file previews and a 34-sheet queue. Rendered stills received independent visual review. Repeat the following checks in the destination; local desktop verification does not establish actual mobile-device or Safari support.
+Check the following in the destination. Desktop checks alone do not establish mobile-device or Safari support.
 
 Compare ready, half-cut and settled frames and full-speed playback. Test machine raycast and keyboard activation; every speed; pause/resume; stock and multi-file queue order; adding during a run; clearing waiting pages; emptying during a cycle; continued shredding beyond 28 sheets; and the transition from recent pages to the archive pool. Check each named view, hotspot, note dialog, lamp, drawer and monitor on desktop and touch layouts, plus reduced motion, hidden-tab resume, graphics/context recovery and failed model loading/retry.
 

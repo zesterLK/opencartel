@@ -6,7 +6,7 @@ OpenCartel uses compact translucent glass controls and a precise pointer. Each p
 
 The canonical control styles are `site/src/ui.css`. Add `oc-button` to actual buttons and action links. Use native `disabled`, `aria-pressed` for toggles, and `aria-expanded` for disclosure controls. Do not use a link with an invented destination. Keyboard focus remains visible.
 
-Use `oc-pressed` for a static project heading: it has the same glass surface, but remains a heading without button semantics. Input focus uses an underline in Words Have Weight; other controls retain an explicit focus outline. Controls use the bundled Chakra Petch typeface and its included OFL notice.
+Use `oc-pressed` for a static project heading: it has the same glass surface, but remains a heading without button semantics. Input focus uses an underline in Words Have Weight; other controls retain an explicit focus outline. Controls use the bundled Anybody typeface and its included OFL notice.
 
 Import these styles after the page styles. Project-specific layout remains in the project's own stylesheet.
 
@@ -26,11 +26,11 @@ These deliberate copies keep a downloaded project independent: no imports from t
 
 The entire card is a single anchor. Keep its title and description inside; do not nest buttons or other links. Use a full-frame preview with its caption always below it in a flat rounded extension. Do not overlay captions on previews, blur the media, or add raised bevels. Touch navigates on the first tap. Collection-wide preview pause lives in the toolbar and honors reduced motion.
 
-Search and category filters use actual project metadata. Cards are the direct project entry; the toolbar keeps search, filtering, GitHub, License and playback only. Do not add redundant Open experiment or per-project Source actions to the home toolbar.
+Search and category filters use actual project metadata. Cards are the direct project entry; the toolbar keeps search, filtering, GitHub, License and playback only.
 
 ## Search, license and motion
 
-Search starts as a glass icon control and opens an anchored field below the single-line toolbar. Escape clears and collapses it; an empty field collapses after focus leaves. All projects keeps native select behavior and visible keyboard focus. The catalog has no Likes, Open experiment action, source action or footer; its License control opens a native dialog over a blurred backdrop.
+Search starts as a glass icon control and opens an anchored field below the single-line toolbar. Escape clears and collapses it; an empty field collapses after focus leaves. All projects keeps native select behavior and visible keyboard focus. The License control opens a native dialog over a blurred backdrop.
 
 `motion.js` provides `openDialog()` and `closeDialog()` with short opacity transitions, plus `mountPageMotion()` with a cleanup function for page arrival/departure fades. It preserves modified clicks, downloads, external links, same-page anchors and browser-back restoration. Reduced motion removes these animations and navigation delays. Avoid transforming the native dialog itself: that would change the containing block of its custom cursor.
 

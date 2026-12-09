@@ -25,7 +25,7 @@ projects/<slug>/
 
 ## Compose the local site
 
-The catalog lives in `site/`. Root scripts discover runnable projects from `projects/<slug>/project.json` and `package.json`. A documentation-only project may omit `package.json` while its implementation is undecided. Discovery supplies routes and build tasks; adding a visible catalog entry and its preview in `site/` remains an explicit editorial step.
+The catalog lives in `site/`. Root scripts discover runnable projects from `projects/<slug>/project.json` and `package.json`. A documentation-only project may omit `package.json` while its implementation is undecided. Discovery supplies routes and build tasks; the visible catalog entry and its preview are added in `site/`.
 
 The current integration contract is a static Vite-compatible app:
 
@@ -36,9 +36,9 @@ The current integration contract is a static Vite-compatible app:
 - Root dev/build sets `VITE_OPENCARTEL_COMPOSED=1` for the child app. Use that explicit flag for optional catalog navigation and shared download links; a custom asset base alone does not mean the app is running inside OpenCartel. Standalone runs leave the flag unset and keep their own source-download path.
 - A different stack may provide equivalent project-local script adapters when needed. Do not add a workspace or a shared framework just to join the catalog.
 
-Each experiment is a physical page, with the canonical route `/<slug>/`. Test navigation, direct loading, reloads, and asset requests under that prefix. Nested client-side routes need an explicit design and hosting contract; the catalog does not provide a catch-all SPA fallback. Configure static hosting, when authorized, to serve directory index files and return real 404s for unknown files and routes.
+Each experiment is a physical page, with the canonical route `/<slug>/`. Test navigation, direct loading, reloads, and asset requests under that prefix. Nested client-side routes need an explicit design and hosting contract; the catalog does not provide a catch-all SPA fallback. Configure static hosting to serve directory index files and return real 404s for unknown files and routes.
 
-Root `npm run dev` binds to localhost and owns only the child processes it starts. Root `npm run build` prepares the combined `dist/`; `npm run preview` serves that output locally on port 4173. Adding a new project changes the sorted development port allocation; restart the root server after changing project metadata or adding a project.
+Root `npm run dev` binds to localhost. Root `npm run build` prepares the combined `dist/`; `npm run preview` serves that output locally on port 4173. Adding a new project changes the sorted development port allocation; restart the root server after changing project metadata or adding a project.
 
 ## Interface controls
 
@@ -46,9 +46,9 @@ Use the OpenCartel raised button treatment for navigation and controls, a presse
 
 ## Standalone source ZIPs
 
-`scripts/downloads.mjs` creates `/downloads/<slug>.zip` for each runnable project. Downloads contain a top-level `<slug>/` directory, required documentation including `INTEGRATE.md`, a local license, package and lockfile, `index.html`, approved root source/configuration files, and source directories `src`, `public`, `assets`, `styles`, `components`, `lib`, `scripts`, and `tests` when present. Add another necessary source location deliberately to that allowlist and verify the extracted result.
+`scripts/downloads.mjs` creates `/downloads/<slug>.zip` for each runnable project. Downloads contain a top-level `<slug>/` directory, required documentation including `INTEGRATE.md`, a local license, package and lockfile, `index.html`, root source and configuration files, and source directories `src`, `public`, `assets`, `styles`, `components`, `lib`, `scripts`, and `tests` when present. Add another necessary source location deliberately to that allowlist and verify the extracted result.
 
-Installed dependencies, build output, generated archives, hidden files other than an explicitly included `.gitignore`, credentials, and symlinks are excluded or rejected. This packaging rule is not a substitute for the repository's privacy and asset-rights review. Required third-party notices must live in an included source/asset directory or be added explicitly to the archive policy. Do not use `npm pack` for this download: npm package archives omit `package-lock.json`.
+Installed dependencies, build output, generated archives, hidden files other than an explicitly included `.gitignore`, credentials, and symlinks are excluded or rejected. Required third-party notices must live in an included source/asset directory or be added explicitly to the archive policy. Do not use `npm pack` for this download: npm package archives omit `package-lock.json`.
 
 Development ZIP responses are rebuilt from current source on request. Production ZIPs are frozen at build time. `npm run downloads` regenerates local archives in `.cache/downloads/`. Inspect the archive listing and test `npm ci` plus `npm run build` after extraction outside the repository. Compare both ZIP manifests and hash the extracted files against the source used for that build. A successful monorepo build alone does not prove independence.
 
@@ -76,9 +76,9 @@ Words Have Weight supports `node scripts/source-archive.mjs --verify` after inst
 | `tags` | Short, unique lowercase classification labels, rendered and searchable in the catalog. Prefer 3–4 useful labels; maximum 24 characters each. |
 | `technologies` | Array of relevant technologies; empty while the stack is undecided. |
 | `codeLicense` | `MIT` for original project code. Third-party exceptions belong in `ATTRIBUTION.md`. |
-| `demo` | Verified public HTTPS preview URL, or `null` when none exists. |
+| `demo` | Public HTTPS demo URL, or `null` when none exists. |
 
-Do not invent a demo URL, usage numbers, supported platforms, or completion claims. A local preview is not a public release. Keep any separate release date or tagged version in the project README when it exists.
+Keep metadata factual; leave `demo` null until a public URL exists. Keep any separate release date or tagged version in the project README when it exists.
 
 ## Asset and code provenance
 
@@ -86,7 +86,7 @@ Original implementation code uses the repository's MIT license. Keep a complete 
 
 For each bundled image, font, model, texture, audio file, video, or external code fragment, record its relative path, creator, original source URL, exact license or written permission, modifications, and required credit. Distinguish inspiration from copied code and assets. A publicly viewable reference is not permission to redistribute it.
 
-Use original or explicitly redistributable assets. For assets that cannot be redistributed, provide a permitted substitute and document any optional user-supplied file. Include applicable license files when required. Do not add raw production libraries merely because they were used to produce a preview.
+Use original or explicitly redistributable assets. For assets that cannot be redistributed, provide a permitted substitute and document any optional user-supplied file. Include applicable license files when required.
 
 ## Completion and release
 
@@ -97,13 +97,9 @@ Before marking a project `ready`:
 3. Run the project's relevant build and checks, the composed site build, and a standalone install/build from its extracted source archive. Verify direct route/reload, asset paths, real 404s, download contents, and relevant browser behavior. Do not claim broader support than was tested.
 4. Complete the attribution inventory and confirm redistribution rights, including fonts, music, and models.
 5. Include a useful preview with descriptive alt text when it materially helps people understand the project. Keep media proportionate and attributable.
-6. Run `python3 scripts/check_repository.py` and review the complete proposed Git diff and file inventory. Inspect binary/media files and metadata separately; the text checker does not inspect their contents or Git history.
-7. Add the project to `projects/README.md`. Confirm any public demo URL after the authorized deployment succeeds.
+6. Run `python3 scripts/check_repository.py`. It checks text files only, so check added binary and media files yourself.
+7. Add the project to `projects/README.md` and set `demo` once the public URL is live.
 
-Publishing, hosting, or posting is a separate action. A locally complete project can have `demo: null`.
+## Repository check
 
-## Publication boundary
-
-Keep public technical material in this repository. Research notes, private plans, correspondence, analytics, credentials, local paths, editorial drafts, and working media archives do not belong here, including in ignored directories. Ignore rules are a backstop, not storage authorization.
-
-The repository check examines tracked files plus non-ignored untracked files, validates required project files and metadata, rejects certain secret-file types and common credential patterns, and flags machine paths or conversation links in UTF-8 text. It reports skipped binary files. It cannot prove that a file is safe, that an asset is licensed, that history contains no secrets, or that an implementation works.
+`python3 scripts/check_repository.py` examines tracked files plus non-ignored untracked files, validates required project files and metadata, rejects certain secret-file types and common credential patterns, and flags machine paths or local file links in UTF-8 text. It reports skipped binary files. It cannot prove that a file is safe, that an asset is licensed, that history contains no secrets, or that an implementation works.

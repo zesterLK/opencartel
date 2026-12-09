@@ -38,7 +38,7 @@ venv/
 .netlify/
 .npmrc
 
-# Local scratch directories are never publication sources
+# Local working directories
 /private/
 /research/
 /notes/

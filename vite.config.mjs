@@ -43,7 +43,7 @@ export default defineConfig({
   },
   preview: {
     // Preview defaults to server.proxy in Vite. Explicitly disable it so this
-    // server verifies the composed build even while development is running.
+    // server always serves the composed build, even while development is running.
     proxy: {},
   },
   server: {
@@ -64,8 +64,8 @@ export default defineConfig({
         const project = projects.find((item) => url.pathname === `/downloads/${item.slug}.zip`);
         if (!project || !['GET', 'HEAD'].includes(request.method)) return next();
         try {
-          // Rebuild on request so a development download reflects the source
-          // currently being reviewed, including edits made after server startup.
+          // Rebuild on request so a development download reflects the current
+          // source, including edits made after server startup.
           const archive = await createProjectArchive(project);
           response.writeHead(200, {
             'Content-Type': 'application/zip',

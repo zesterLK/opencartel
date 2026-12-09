@@ -39,5 +39,3 @@ for(const[id,button,close,load]of[['info-dialog','info-button','close-info',null
 $('#third-party-notices').addEventListener('toggle',e=>{if(e.target.open)notices.load();},{signal});
 const composed=import.meta.env.VITE_OPENCARTEL_COMPOSED==='1';$('#source-download').href=composed?'/downloads/slow-drawing-machine.zip':`${import.meta.env.BASE_URL}slow-drawing-machine-source.zip`;if(composed){$('#origin-link').href='/';$('#origin-link').hidden=false;}
 const disposeCursor=mountCursor(),disposeMotion=mountPageMotion();function dispose(){abort.abort();machine?.destroy();guide.dispose();notices.dispose();disposeCursor();disposeMotion();if(url)URL.revokeObjectURL(url);}import.meta.hot?.dispose(dispose);
-
-if(import.meta.env.DEV&&new URLSearchParams(location.search).has('capture')){import('./record-preview.js').then(m=>{const cleanup=m.mountPreviewRecorder({canvases:()=>[document.querySelector('#ink'),document.querySelector('#mechanism')],background:'#f4f3ed',filename:'slow-drawing-machine-clean.webm'});import.meta.hot?.dispose(cleanup);});}

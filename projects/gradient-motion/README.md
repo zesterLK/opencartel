@@ -13,7 +13,7 @@ npm test
 npm run build -- --base=./
 ```
 
-Select a phase, switch between 0.5×, 1× and 2×, pause or restart. Reduced motion starts paused; hidden tabs suspend progression. WebGL is required. This is an original coded interpretation of a motion reference, not a frame-identical reconstruction or redistribution of the reference video. The promotional typography in that reference is intentionally absent.
+Select a phase, switch between 0.5×, 1× and 2×, pause or restart. Reduced motion starts paused; hidden tabs suspend progression. WebGL is required. This is an original coded animation; the visual inspiration is credited in [ATTRIBUTION.md](ATTRIBUTION.md).
 
 ## Reuse
 
@@ -25,4 +25,4 @@ Import `createGradientRenderer` from `src/gradient.js`, give it an HTML canvas s
 
 ## Limits
 
-One WebGL fragment pass, with pixel ratio capped at 1.5. No measured cross-device performance claim. Approximate light and shape curves are authored from visual observation; reference timing and key shapes guide the implementation. Canvas is decorative; every control remains native keyboard and touch operable.
+One WebGL fragment pass, with pixel ratio capped at 1.5. Performance has not been measured across devices. Light and shape curves are approximate. Canvas is decorative; every control remains native keyboard and touch operable.

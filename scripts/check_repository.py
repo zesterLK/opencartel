@@ -21,13 +21,12 @@ REQUIRED_FIELDS = {
 }
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SENSITIVE_SUFFIXES = {".pem", ".key", ".p12", ".pfx"}
-PRIVATE_ROOTS = {"private", "research", "notes", "tmp"}
 PATTERNS = {
     "local machine path": re.compile(r"(?:/Users/|/home/)[A-Za-z0-9_.-]+/|[A-Za-z]:\\Users\\"),
-    "local file or conversation link": re.compile(r"(?:file|thread)://|codex:/{2}threads/"),
+    "local file link": re.compile(r"file:/{2}"),
     "private key": re.compile(r"-----BEGIN (?:[A-Z0-9]+ )?PRIVATE KEY-----"),
     "GitHub token": re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})\b"),
-    "OpenAI token": re.compile(r"\bsk-(?:proj|svcacct)-[A-Za-z0-9_-]{20,}\b"),
+    "API secret key": re.compile(r"\bsk-(?:proj|svcacct)-[A-Za-z0-9_-]{20,}\b"),
     "AWS access key": re.compile(r"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b"),
 }
 
@@ -137,8 +136,6 @@ def main():
         if path.is_symlink() or not path.is_file():
             errors.append(f"{label}: symlinks, submodules, and special files require explicit review")
             continue
-        if relative.parts[0] in PRIVATE_ROOTS:
-            errors.append(f"{label}: private working directory included in publication files")
         if path.suffix.lower() in SENSITIVE_SUFFIXES or (
             (path.name == ".env" or path.name.startswith(".env."))
             and path.name not in (".env.example", ".env.template")

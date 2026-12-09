@@ -2,7 +2,7 @@
 
 Replace this template before marking the project ready.
 
-Describe what the experience does. Include a screenshot or short preview with alt text when it helps explain the implementation. Add a public demo link only after it is live and verified.
+Describe what the experience does. Include a screenshot or short preview with alt text when it helps explain the implementation. Add a public demo link once it is live.
 
 ## Run locally
 
@@ -16,7 +16,7 @@ Explain the central technique and the source files a reader should inspect first
 
 Identify the code and runtime assets needed to adapt the effect. Explain the useful customization points and any constraints.
 
-Provide a completed [INTEGRATE.md](INTEGRATE.md) with a copyable agent brief, actual source map, fidelity requirements and integration checks. Include it in the source ZIP and offer a direct Markdown download from the project. A download must preserve the complete independent implementation, assets, notices and locked setup.
+Provide a completed [INTEGRATE.md](INTEGRATE.md) with a copyable agent brief, actual source map, fidelity requirements and integration checks; include it in the source ZIP. A download must preserve the complete independent implementation, assets, notices and locked setup.
 
 ## Verification and limitations
 
